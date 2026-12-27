@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
+from skills import find_skills
 
 app = FastAPI()
 # Default route
@@ -15,7 +16,8 @@ class CheckRequest(BaseModel):
 #Endpoint to check if the data is posted
 @app.post("/check")
 def check_job(request: CheckRequest):
+    job_skills = find_skills(request.posting)
     return {
-        "posting_length": len(request.posting),
+        "job_skills": job_skills,
         "my_skills": request.my_skills,
     }
