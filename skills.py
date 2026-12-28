@@ -45,3 +45,8 @@ def compare(job_skills, my_skills):
         "missing": missing,
         "score": round(score),
     }
+
+def split_skills(text):
+    if text == "":
+        return []
+    return text.split(",")

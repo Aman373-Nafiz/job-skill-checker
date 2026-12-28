@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 
-from database import create_table, save_check
+from database import create_table, save_check, get_history
 from skills import compare, find_skills
 
 app = FastAPI()
@@ -26,3 +26,8 @@ def check_job(request: CheckRequest):
     result = compare(job_skills, request.my_skills)
     save_check(result)
     return result
+
+# Show all past checks, newest first
+@app.get("/history")
+def history():
+    return get_history()
