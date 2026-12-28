@@ -1,20 +1,28 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
-from skills import find_skills,compare
+
+from database import create_table, save_check
+from skills import compare, find_skills
 
 app = FastAPI()
-# Default route
-@app.get("/")
-def home():
-    return {"message": "Job Skill Checker is running"}
+create_table()
+
 
 # What the user sends to us
 class CheckRequest(BaseModel):
     posting: str
     my_skills: list[str]
 
-#Endpoint to check if the data is posted
+
+@app.get("/")
+def home():
+    return {"message": "Job Skill Checker is running"}
+
+
+# Compare a job posting with the user's skills and save the result
 @app.post("/check")
 def check_job(request: CheckRequest):
     job_skills = find_skills(request.posting)
-    return compare(job_skills, request.my_skills)
+    result = compare(job_skills, request.my_skills)
+    save_check(result)
+    return result
