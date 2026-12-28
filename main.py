@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
-from skills import find_skills
+from skills import find_skills,compare
 
 app = FastAPI()
 # Default route
@@ -17,7 +17,4 @@ class CheckRequest(BaseModel):
 @app.post("/check")
 def check_job(request: CheckRequest):
     job_skills = find_skills(request.posting)
-    return {
-        "job_skills": job_skills,
-        "my_skills": request.my_skills,
-    }
+    return compare(job_skills, request.my_skills)
