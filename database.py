@@ -1,6 +1,7 @@
 import sqlite3
 from skills import split_skills
 from pathlib import Path
+from collections import Counter
 
 # Keep the database file next to this file
 DB_FILE = Path(__file__).parent / "job_checks.db"
@@ -45,3 +46,14 @@ def get_history():
             "missing":  split_skills(row[3]),
         })
     return history
+
+def get_top_missing():
+    counts = Counter()
+    for check in get_history():
+        for skill in check["missing"]:   # the skills you don't have
+            counts[skill] += 1           # seen once more
+
+    top = []
+    for skill, count in counts.most_common(5):
+        top.append({"skill": skill, "count": count})
+    return top

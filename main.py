@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 
-from database import create_table, save_check, get_history
+from database import create_table, save_check, get_history, get_top_missing
 from skills import compare, find_skills
 
 app = FastAPI()
@@ -31,3 +31,8 @@ def check_job(request: CheckRequest):
 @app.get("/history")
 def history():
     return get_history()
+
+# Show the skills you are missing most often
+@app.get("/top-missing")
+def top_missing():
+    return get_top_missing()
